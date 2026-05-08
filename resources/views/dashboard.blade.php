@@ -15,20 +15,22 @@
 
             <!-- Call to Action Button -->
             <!-- Note the use of 'bg-primary' and 'text-primary-fg' for high contrast and accessibility -->
+            <a href="/store-proper">
             <button class="px-6 py-3 rounded-lg font-semibold transition-all duration-200 bg-primary text-primary-fg hover:ring-2 hover:ring-ring hover:ring-offset-2">
                 {{-- Button text (e.g., 'Shop Now') --}}
                 SHOP HERE NOW
             </button>
+            </a>
         </section>
 
         <!-- Step 2: The Product Grid -->
         <!-- Why: CSS Grid is perfect for responsive product layouts. Using 'auto-fit' means we don't need media queries to wrap columns. -->
         <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
+            @foreach($items['details'] as $key => $productItem)
             {{-- Step 3: Iterate over your $products collection here using @foreach --}}
-            <livewire:product-card />
+            <livewire:product-card :product="$productItem" :thumb="$items['thumbs'][$key]"/>
 
-            {{-- @endforeach --}}
+            @endforeach
         </section>
 
     </div>

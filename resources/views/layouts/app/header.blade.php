@@ -4,7 +4,7 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-bg dark:bg-bg">
-        <flux:header container class="border-b border-border bg-accent-ct text-text! dark:border-border dark:text-text!">
+        <flux:header container class="border-b border-border bg-primary text-text! dark:border-border dark:text-text!">
             <flux:sidebar.toggle class="lg:hidden mr-2" icon="bars-2" inset="left" />
 
             <x-app-logo href="{{ route('dashboard') }}" wire:navigate />

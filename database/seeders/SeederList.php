@@ -22,9 +22,12 @@ class SeederList extends Seeder
         $seeleOrders = Order::factory(10)->create();
         $natlanAddress = Address::factory(10)->create();
 
+        $count = 1;
+        $filePath = base_path('images/');
         foreach ($bananaProduct as $product) {
             $randomCat = $shirtCategory->random(rand(1, 3))->pluck('id');
             $product->categories()->attach($randomCat);
+            $product->addMedia($filePath . $count++ . '.jpg')->preservingOriginal()->toMediaCollection();
         }
 
         foreach ($seeleOrders as $order) {

@@ -8,7 +8,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+
+
 @theme {
+
+    --color-bg: #bfd8b4;
+    --color-card: #ecefe9;
+    --color-card2: #ecefe9;
+    --color-text: #000000;
+    --color-text-muted: #161713;
+    --color-text-on-color: #dacdff;
+    --color-primary: #008100;
+    --color-primary-fg: #cfffca;
+    --color-secondary: #4094a5;
+    --color-secondary-fg: #002028;
+    --color-accent-ct: #6e5b82;
+    --color-accent-fg: #eddcff;
+    --color-border: #dfe2dc;
+    --color-ring: #008000;
+    --color-good: #235f51;
+    --color-good-fg: #b4e4d5;
+    --color-warn: #d26900;
+    --color-warn-fg: #2f1000;
+    --color-bad: #550011;
+    --color-bad-fg: #f8c3f6;
+
+    /* Defaults (remap later */
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --color-zinc-50: #fafafa;
@@ -23,16 +48,39 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    --color-accent: var(--color-accent-ct);
+    --color-accent-content: var(--color-text);
+    --color-accent-foreground: var(--color-accent-fg);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+
+        --color-bg: #0d100c;
+        --color-card: #121212;
+        --color-card2: #494949;
+        --color-text: #f3f6f0;
+        --color-text-muted: #d5d8d2;
+        --color-text-on-color: #1f0c3f;
+        --color-primary: #42d23c;
+        --color-primary-fg: #002400;
+        --color-secondary: #68c1d4;
+        --color-secondary-fg: #002028;
+        --color-accent-ct: #6a577f;
+        --color-accent-fg: #e6d6fb;
+        --color-border: #000100;
+        --color-ring: #5dce57;
+        --color-good: #66ab99;
+        --color-good-fg: #002219;
+        --color-warn: #e87d1d;
+        --color-warn-fg: #2f1100;
+        --color-bad: #862f3e;
+        --color-bad-fg: #f9c3f6;
+
+        /* Defaults */
+        --color-accent: var(--color-accent-ct);
+        --color-accent-content: var(--color-text);
+        --color-accent-foreground: var(--color-accent-fg);
     }
 }
 
@@ -52,7 +100,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],

@@ -1,18 +1,35 @@
-<x-layouts::app :title="__('Dashboard')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-        </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-        </div>
+<x-layouts::app :title="__('Storefront')">
+    <div class="flex h-full w-full flex-1 flex-col gap-8 rounded-xl">
+
+        <!-- Step 1: The Hero Section -->
+        <!-- Why: A prominent visual hook. We use 'bg-card' to differentiate it from the main 'bg-bg'. -->
+        <section class="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-card border border-border shadow-sm">
+            <h1 class="text-4xl font-bold text-text mb-4">
+                {{-- Add your catchy store headline here --}}
+                Why are we sorcering this again?
+            </h1>
+            <p class="text-lg text-text-muted mb-8 max-w-2xl">
+                {{-- Add a subtitle or promotion description --}}
+                because we do
+            </p>
+
+            <!-- Call to Action Button -->
+            <!-- Note the use of 'bg-primary' and 'text-primary-fg' for high contrast and accessibility -->
+            <button class="px-6 py-3 rounded-lg font-semibold transition-all duration-200 bg-primary text-primary-fg hover:ring-2 hover:ring-ring hover:ring-offset-2">
+                {{-- Button text (e.g., 'Shop Now') --}}
+                SHOP HERE NOW
+            </button>
+        </section>
+
+        <!-- Step 2: The Product Grid -->
+        <!-- Why: CSS Grid is perfect for responsive product layouts. Using 'auto-fit' means we don't need media queries to wrap columns. -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            {{-- Step 3: Iterate over your $products collection here using @foreach --}}
+            <livewire:product-card />
+
+            {{-- @endforeach --}}
+        </section>
+
     </div>
 </x-layouts::app>

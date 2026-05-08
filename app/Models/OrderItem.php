@@ -1,0 +1,16 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Relations\Pivot;
+
+
+class OrderItem extends Pivot
+{
+
+    protected $table = 'order_items';
+    protected $fillable = [
+        'qty',
+        'price_at_purchase'
+    ];
+}

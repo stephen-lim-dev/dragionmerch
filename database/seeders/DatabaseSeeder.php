@@ -19,5 +19,16 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        User::factory()->create([
+            'name' => 'Isee Navigator',
+            'email' => 'isee.navigator@starrail.com',
+            'password' => 'navigator123'
+        ]);
+
+        $this->call([
+            RolePermSeeder::class,
+            SeederList::class
+        ]);
     }
 }

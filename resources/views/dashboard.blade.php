@@ -15,7 +15,7 @@
 
             <!-- Call to Action Button -->
             <!-- Note the use of 'bg-primary' and 'text-primary-fg' for high contrast and accessibility -->
-            <a href="/store-proper">
+            <a href="/store">
             <button class="px-6 py-3 rounded-lg font-semibold transition-all duration-200 bg-primary text-primary-fg hover:ring-2 hover:ring-ring hover:ring-offset-2">
                 {{-- Button text (e.g., 'Shop Now') --}}
                 SHOP HERE NOW
@@ -28,7 +28,12 @@
         <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach($items['details'] as $key => $productItem)
             {{-- Step 3: Iterate over your $products collection here using @foreach --}}
-            <livewire:product-card :product="$productItem" :thumb="$items['thumbs'][$key]"/>
+            <div>
+                <a href="/products-{{ $productItem['id'] }}">
+                    <livewire:product-card :product="$productItem" :thumb="$items['thumbs'][$key]"/>
+                </a>
+            </div>
+
 
             @endforeach
         </section>

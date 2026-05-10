@@ -1,6 +1,7 @@
 <?php
-
+use Flux\Flux;
 use Livewire\Volt\Component;
+use App\Services\ShopActions;
 use Illuminate\Support\Facades\Log;
 
 new class extends Component
@@ -11,6 +12,14 @@ new class extends Component
     public $product = [];
     public $thumb;
     protected $image;
+    public $showAddToCartToPage = false;
+
+    public function triggerAddToCart(ShopActions $shopActions) {
+        $loggedUser = auth()->id();
+        $productId = $this->product['id'];
+        $shopActions->addToCart($loggedUser, $productId, 1);
+        Flux::toast('Added ' . $this->product['p_name']. ' to cart!');
+    }
 };
 ?>
 {{-- @php
@@ -61,7 +70,13 @@ Log::debug($product['p_name']);
             <div>
                 <!-- Step 6: Add your Add to Cart button or Alpine.js logic here -->
                 {{-- {{ $actions ?? '' }} --}}
-
+                @if($showAddToCartToPage)
+                <button
+                    class="bg-primary text-text px-3 py-1 rounded"
+                    wire:click="triggerAddToCart"
+                    >
+                    Add to Cart</button>
+                @endif
             </div>
         </div>
     </div>

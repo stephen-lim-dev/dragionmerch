@@ -22,7 +22,7 @@ class ProductFactory extends Factory
             'uid' => User::inRandomOrder()->value('id') ?? User::factory(),
             'p_name' => fake()->company(),
             'p_description' => fake()->sentence(),
-            'base_price' => fake()->randomFloat(2, 0, 1000),
+            'base_price' => fake()->randomFloat(2, 0, 100),
             'stock' => fake()->randomNumber(2)
         ];
     }

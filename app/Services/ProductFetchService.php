@@ -17,18 +17,42 @@ class ProductFetchService
 
     public function fetchRandom(int $itemCount)
     {
-        $details = Product::inRandomOrder()->with('seller:id,name')->limit($itemCount)->get();
+        $productModel = Product::inRandomOrder()->with('seller:id,name')->limit($itemCount)->get();
 
-
-        $arrayDetails = $details->toArray();
+        $arrayDetails = $productModel->toArray();
         $thumb = [];
-        foreach ($details as $item) {
+        foreach ($productModel as $item) {
             $thumb[] = $item->getFirstMediaUrl();
         }
-        Log::debug($details);
+        // Log::debug($details);
         return [
             'details' => $arrayDetails,
             'thumb' => $thumb
         ];
+    }
+
+    public function fetchAll()
+    {
+        $productModel = Product::with('seller:id,name')->with('categories:c_name')->get();
+
+        $arrayDetails = $productModel->toArray();
+        $thumb = [];
+        foreach ($productModel as $item) {
+            $thumb[] = $item->getFirstMediaUrl();
+        }
+        // Log::debug($details);
+        return [
+            'details' => $arrayDetails,
+            'thumb' => $thumb
+        ];
+    }
+
+    public function fetchOne(int $productId)
+    {
+        $productModel = Product::with('seller:id,name')->with('categories:c_name')->findOrFail($productId);
+        $productData = $productModel->toArray();
+        $productData['image_url'] = $productModel->getFirstMediaUrl();
+
+        return $productData;
     }
 }

@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard');
     Route::get('/store', [StoreProperController::class, 'render'])->name('store-proper');
     Route::get('/products-{product_id}', [ShowcaseController::class, 'render']);
+    Route::view('/checkout', 'checkout-view')->name('checkout-view');
 });
 
 require __DIR__ . '/settings.php';

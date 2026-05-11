@@ -1,40 +1,15 @@
 <?php
 
 use Livewire\Component;
-use App\Models\OrderItem;
 use App\Services\ShopActions;
-use Livewire\Attributes\On;
-use Flux\Flux;
-use Illuminate\Support\Facades\Log;
+
 
 new class extends Component
 {
-    public $shopItems = [];
-    public $productId;
-    protected $totalPrices = [];
+    use \App\Livewire\Traits\ManagesCart;
+
     public function mount(ShopActions $shopActions) {
-        $this->shopItems = $shopActions->showAllInCart(auth()->id());
-    }
-
-    #[On('changes-to-cart')]
-    public function refreshCartItems(ShopActions $shopActions) {
-        $this->shopItems = $shopActions->showAllInCart(auth()->id());
-        $this->processFinalPrice($this->totalPrices);
-    }
-
-    public function triggerRemoveAllQuantitiesFromCart(ShopActions $shopActions, int $productId, string $p_name) {
-        $loggedUser = auth()->id();
-        $shopActions->removeAllQuantitiesFromCart($loggedUser, $productId);
-        Flux::toast('Removed ' . $p_name . ' from cart!');
-    }
-
-    protected function processFinalPrice(array $partialPriceList) {
-        $finalPrice = 0;
-        foreach ($partialPriceList as $partialPrice) {
-            $finalPrice += $partialPrice;
-            // Log::info($finalPrice);
-        }
-        return $finalPrice;
+        $this->loadCartData($shopActions);
     }
 };
 ?>
@@ -50,7 +25,7 @@ new class extends Component
         x-cloak>
 
         {{-- Modal Container --}}
-        <div class="bg-bg text-(--color-text) w-full max-w-2xl max-h-[90vh] rounded-xl shadow-2xl flex flex-col overflow-hidden border border-[var(--color-border)]">
+        <div class="bg-bg text-(--color-text) w-full max-w-2xl max-h-[90vh] rounded-xl shadow-2xl flex flex-col overflow-hidden border border-border">
 
             {{-- Header --}}
             <div class="p-4 border-b border-border flex justify-between items-center bg-(--color-card)">
@@ -65,9 +40,6 @@ new class extends Component
             <div class="flex-1 overflow-y-auto p-4 space-y-4">
                 {{-- Step 2: Write a @foreach loop here to iterate over your cart items. --}}
                 @foreach($shopItems as $key => $showItems)
-                @php
-                    $this->totalPrices[] = $showItems['base_price'] * $showItems['pivot']['qty'];
-                @endphp
                 {{-- Example Item Scaffold (Integrate this with your loop) --}}
                 <div class="flex items-center gap-4 p-4 bg-(--color-card2) rounded-lg shadow-sm border border-border">
                     {{-- Step 3: Display item image --}}
@@ -83,7 +55,7 @@ new class extends Component
                     {{-- Step 5: Add a remove or quantity update button --}}
                     <button class="px-3 py-1 bg-bad text-bad-fg rounded hover:opacity-90 transition-opacity"
                         wire:click="triggerRemoveAllQuantitiesFromCart({{ $showItems['id'] }}, '{{ $showItems['p_name'] }}')"
-                        @click="$dispatch('changes-to-cart')">
+                        >
                         Remove
                     </button>
                 </div>
@@ -99,7 +71,7 @@ new class extends Component
 
                 <div class="flex items-center gap-4">
                     {{-- Step 7: Display total price here --}}
-                    <span class="font-bold text-lg">Total: &#8369;{{ $this->processFinalPrice($this->totalPrices) }}</span>
+                    <span class="font-bold text-lg">Total: &#8369;{{ $finalPrice }}</span>
 
                     {{-- Step 8: Add Checkout button with Livewire click handler --}}
                     <button class="px-6 py-2 bg-primary text-primary-fg font-bold rounded-md hover:opacity-90 shadow-md transition-all">

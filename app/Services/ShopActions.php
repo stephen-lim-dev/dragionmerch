@@ -56,11 +56,10 @@ class ShopActions
             return [];
         }
         $orderItems = $orderModel->products()->get();
-        $orderItemArray = $orderItems->toArray();
-        foreach ($orderItems as $key => $orderItemModelData) {
-            $orderItemArray[$key]['image_url'] = $orderItemModelData->getFirstMediaUrl();
-        }
-        return $orderItemArray;
+        $orderItems->each(function ($item) {
+            $item->image_url = $item->getFirstMediaUrl();
+        });
+        return $orderItems;
     }
 
     public function removeAllQuantitiesFromCart(int $uid, int $pid)
@@ -71,5 +70,27 @@ class ShopActions
         }
         $orderModel->products()->detach($pid);
         return true;
+    }
+
+    public function changeQuantityInCart(int $uid, int $productId, int $newQty)
+    {
+        $orderModel = Order::where('uid', $uid)->where('status', 'CART')->first();
+        if (!$orderModel) {
+            return false;
+        }
+
+        $orderModel->products()->updateExistingPivot($productId, [
+            'qty' => $newQty
+        ]);
+    }
+
+    public function processFinalPrice(array $partialPriceList)
+    {
+        $finalPrice = 0;
+        foreach ($partialPriceList as $partialPrice) {
+            $finalPrice += $partialPrice;
+            // Log::info($finalPrice);
+        }
+        return $finalPrice;
     }
 }

@@ -17,9 +17,9 @@ new class extends Component
             <p class="text-text-muted mt-2">Discover products from verified independent sellers.</p>
         </div>
 
-        <button class="ml-auto px-4 py-2 bg-primary text-primary-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
+        <a href="/checkout" wire:navigate class="ml-auto px-4 py-2 bg-primary text-primary-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
             Go To Checkout
-        </button>
+        </a>
 
         <button @click="$dispatch('cart-modal-open')" x-data class=" px-4 py-2 bg-secondary text-secondary-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
             View Your Cart

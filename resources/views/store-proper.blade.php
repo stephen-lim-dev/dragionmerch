@@ -57,4 +57,7 @@
             </div>
         </div>
     </div>
+    @if(session('toast_message'))
+        <div x-data x-init="Flux.toast('{{ session('toast_message') }}')"></div>
+    @endif
 </x-layouts::app>

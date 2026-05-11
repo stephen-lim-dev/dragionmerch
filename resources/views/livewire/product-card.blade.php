@@ -74,6 +74,7 @@ Log::debug($product['p_name']);
                 <button
                     class="bg-primary text-text px-3 py-1 rounded"
                     wire:click="triggerAddToCart"
+                    @click="$dispatch('changes-to-cart')"
                     >
                     Add to Cart</button>
                 @endif

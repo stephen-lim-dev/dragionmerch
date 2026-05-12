@@ -13,6 +13,8 @@ class Order extends Model
         'order_date',
         'shipping_address',
         'total_item_amount',
+        'payment_amount',
+        'change',
         'status'
     ];
     public function products()

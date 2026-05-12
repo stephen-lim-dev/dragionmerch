@@ -1,6 +1,7 @@
 <?php
 use Livewire\Volt\Component;
 use App\Services\ShopActions;
+use App\Models\Order;
 use Livewire\Attributes\On;
 use Illuminate\Support\Facades\Log;
 use Flux\Flux;
@@ -62,12 +63,19 @@ new class extends Component
                 <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 mt-4 sm:mt-0">
                     <!-- Step 5: Quantity Controls. Use wire:click to call your Livewire methods.
                         Why: This keeps the state in sync with the server without full page reloads. -->
-                    <div class="flex items-center gap-2 border border-border rounded-lg p-1 bg-card dark:bg-card">
+                    <div x-data="{ localQty: @entangle('itemQtyList.' . $item['id'])}"
+                        class="flex items-center gap-2 border border-border rounded-lg p-1 bg-card dark:bg-card"
+                        >
                         <button class="px-2 py-1 text-text-muted hover:text-primary transition-colors"
-                                wire:click="qtyDown({{ $item['id'] }})">-</button>
-                        <input class="w-8 text-center text-text font-medium" wire:model="itemQtyList.{{ $item['id'] }}" disabled>
+                                @click="if(localQty > 1) localQty-- ">
+                                -
+                            </button>
+                        <input class="w-8 text-center text-text font-medium" x-model="localQty" disabled>
+
                         <button class="px-2 py-1 text-text-muted hover:text-primary transition-colors"
-                                wire:click="qtyUp({{ $item['id'] }})">+</button>
+                                @click="if({{ $item['stock'] }} > localQty) localQty++ ">
+                                +
+                            </button>
                     </div>
 
                     <!-- Step 6: Remove/Cancel Item Button.
@@ -92,24 +100,33 @@ new class extends Component
             <div class="space-y-2 text-text-muted dark:text-text-muted border-b border-border pb-4 mb-4">
                 <div class="flex justify-between">
                     <span>Subtotal</span>
-                    <span>&#8369; 0.00</span>
+                    <span>&#8369; {{ $finalPrice ?? '0.00' }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <ul class="list-disc pl-8">
+                        @foreach ($shopItems as $key => $shopDisplayItem)
+                            <li>&#8369;{{ $totalPrices[$key] }} - {{ $shopDisplayItem['p_name'] }} [{{ $shopDisplayItem['pivot']['qty'] }}]</li>
+                        @endforeach
+                    </ul>
                 </div>
                 <div class="flex justify-between">
                     <span>Shipping</span>
-                    <span>&#8369; 0.00</span>
+                    <span>&#8369; {{ $shippingPrice ?? '0.00' }}</span>
                 </div>
             </div>
 
             <div class="flex justify-between text-lg font-bold text-text dark:text-text mb-6">
                 <span>Total</span>
-                <span class="text-primary dark:text-primary">&#8369; 0.00</span>
+                <span class="text-primary dark:text-primary">&#8369; {{ $totalPrice ?? '0.00' }}</span>
             </div>
 
             <!-- Step 7: Proceed to Payment Button -->
             <!-- Why: The call-to-action should stand out clearly to guide the user towards conversion. -->
-            <button class="w-full bg-primary hover:bg-ring text-card dark:text-card py-3 rounded-lg font-bold transition-colors">
+            <button class="w-full bg-primary hover:bg-ring text-card dark:text-card py-3 rounded-lg font-bold transition-colors"
+                @click="$dispatch('payment-modal-open', { amount: {{ $totalPrice ?? 0 }}})">
                 Confirm Order
             </button>
         </div>
     </div>
+    <livewire:payment-input-processing-modal :totalAmount="$totalPrice ?? 0"/>
 </div>

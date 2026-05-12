@@ -12,7 +12,7 @@ class StorefrontController extends Controller
     public function render()
     {
         $deliveryMan = new ProductFetchService;
-        $storefrontItems = $deliveryMan->fetchRandom(3);
+        $storefrontItems = $deliveryMan->fetchRandom(4);
         $storefrontDetails = $storefrontItems['details'];
         $storefrontThumbs = $storefrontItems['thumb'];
 

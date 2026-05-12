@@ -14,6 +14,11 @@
                     {{ __('Dashboard') }}
                 </flux:navbar.item>
             </flux:navbar>
+            <flux:navbar class="-mb-px max-lg:hidden">
+                <flux:navbar.item icon="shopping-cart" :href="route('store-proper')" :current="request()->routeIs('store-proper')" class="text-text!" wire:navigate>
+                    {{ __('Store') }}
+                </flux:navbar.item>
+            </flux:navbar>
 
             <flux:spacer />
 

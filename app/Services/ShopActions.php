@@ -22,7 +22,7 @@ class ShopActions
         $productModel = Product::select('pid', 'base_price')->findOrFail($pid);
         $userAddress = Address::where('uid', $uid);
         $orderModel = Order::firstOrCreate(
-            ['uid' => $uid],
+            ['uid' => $uid, 'status' => 'CART'],
             [
                 'uid' => $uid,
                 'status' => 'CART',

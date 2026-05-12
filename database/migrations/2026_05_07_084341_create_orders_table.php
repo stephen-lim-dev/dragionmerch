@@ -16,7 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('uid');
             $table->timestamp('order_date');
             $table->text('shipping_address');
-            $table->decimal('total_item_amount');
+            $table->decimal('total_item_amount')->nullable();
+            $table->decimal('payment_amount')->nullable();
+            $table->decimal('change')->nullable();
             $table->enum('status', ['CART', 'PROCESSING', 'SHIPPED', 'DELIVERED']);
             $table->timestamps();
 

@@ -19,7 +19,7 @@ class SeederList extends Seeder
         //
         $shirtCategory = Category::factory(10)->create();
         $bananaProduct = Product::factory(10)->create();
-        $seeleOrders = Order::factory(10)->create();
+        // $seeleOrders = Order::factory(10)->create();
         $natlanAddress = Address::factory(10)->create();
 
         $count = 1;
@@ -30,12 +30,12 @@ class SeederList extends Seeder
             $product->addMedia($filePath . $count++ . '.jpg')->preservingOriginal()->toMediaCollection();
         }
 
-        foreach ($seeleOrders as $order) {
-            $product = $bananaProduct->random();
-            $order->products()->attach($product->id, [
-                'qty' => rand(1, 3),
-                'price_at_purchase' => $product->base_price
-            ]);
-        }
+        // foreach ($seeleOrders as $order) {
+        //     $product = $bananaProduct->random();
+        //     $order->products()->attach($product->id, [
+        //         'qty' => rand(1, 3),
+        //         'price_at_purchase' => $product->base_price
+        //     ]);
+        // }
     }
 }

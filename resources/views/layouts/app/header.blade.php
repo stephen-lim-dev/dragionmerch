@@ -20,9 +20,23 @@
                 </flux:navbar.item>
             </flux:navbar>
 
+
+            @role('seller')
+            <flux:navbar class="-mb-px max-lg:hidden">
+                <flux:navbar.item icon="clipboard-document-list" :href="route('seller-product-listings')" :current="request()->routeIs('seller-product-listings')" class="text-text!" wire:navigate>
+                    {{ __('Product Listings') }}
+                </flux:navbar.item>
+            </flux:navbar>
+            @endrole
+            <flux:navbar class="-mb-px max-lg:hidden">
+                <flux:navbar.item icon="document-text" :href="route('order-history')" :current="request()->routeIs('order-history')" class="text-text!" wire:navigate>
+                    {{ __('Order History') }}
+                </flux:navbar.item>
+            </flux:navbar>
+
             <flux:spacer />
 
-            <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
+            {{-- <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
                 <flux:tooltip :content="__('Search')" position="bottom">
                     <flux:navbar.item class="!h-10 [&>div>svg]:size-5 text-text!" icon="magnifying-glass" href="#" :label="__('Search')" />
                 </flux:tooltip>
@@ -44,7 +58,7 @@
                         :label="__('Documentation')"
                     />
                 </flux:tooltip>
-            </flux:navbar>
+            </flux:navbar> --}}
 
             <x-desktop-user-menu />
         </flux:header>

@@ -6,11 +6,11 @@
         <section class="flex flex-col items-center justify-center p-12 text-center rounded-2xl bg-card border border-border shadow-sm">
             <h1 class="text-4xl font-bold text-text mb-4">
                 {{-- Add your catchy store headline here --}}
-                Watch&#8599;This&#8600;Magic&#8599;Trick&#8600;
+                Welcome to Dragion Merchandise Buy And Sell
             </h1>
             <p class="text-lg text-text-muted mb-8 max-w-2xl">
                 {{-- Add a subtitle or promotion description --}}
-                &#8599;&#8592;To The Soul&#8595;&#8594;
+                Buy something! Sell something!
             </p>
 
             <!-- Call to Action Button -->

@@ -6,6 +6,7 @@ use App\Models\OrderItem;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 
@@ -14,6 +15,7 @@ class Product extends Model implements HasMedia
 {
     use InteractsWithMedia;
     use HasFactory;
+    use SoftDeletes;
     public function seller()
     {
         return $this->belongsTo(User::class, 'uid');

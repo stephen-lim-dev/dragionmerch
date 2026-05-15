@@ -27,9 +27,17 @@ new class extends Component
 
         <!-- Step 2: Call to Action for Sellers -->
         <!-- Using accent colors for secondary actions to avoid clashing with primary brand -->
-        <a href="#" class="px-4 py-2 bg-accent-ct text-accent-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
-            Become a Seller
-        </a>
+        @hasrole('seller')
+            <!-- Alternate Button for Existing Sellers -->
+            <a href="/seller/product-listings" class="px-4 py-2 bg-accent-ct text-accent-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
+                My Product Listings
+            </a>
+        @else
+            <!-- Default Button for Buyers -->
+            <a href="/seller/form" class="px-4 py-2 bg-accent-ct text-accent-fg rounded-lg font-semibold hover:opacity-90 transition-opacity text-center">
+                Become a Seller
+            </a>
+        @endhasrole
     </div>
     <livewire:view-cart-modal />
 </div>

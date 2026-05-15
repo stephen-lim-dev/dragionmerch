@@ -1,4 +1,4 @@
-<x-layouts::app>
+<x-layouts::app :title="__('Product Overview')">
     {{-- {{ dd($product) }} --}}
     <div class="container mx-auto px-4 py-8 bg-bg text-text">
         <!-- Main Product Layout Grid -->

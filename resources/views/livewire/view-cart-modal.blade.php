@@ -65,7 +65,7 @@ new class extends Component
             {{-- Footer Area with Actions --}}
             <div class="p-4 border-t border-border bg-(--color-card) flex justify-between items-center">
                 {{-- Step 6: Add your logic to the Back button to return to shopping --}}
-                <button class="px-4 py-2 border border-border rounded-md text-text-muted hover:bg-bg transition-colors">
+                <button class="px-4 py-2 border border-border rounded-md text-text-muted hover:bg-bg transition-colors" @click="$dispatch('cart-modal-close')">
                     Back to Shopping
                 </button>
 
@@ -74,9 +74,9 @@ new class extends Component
                     <span class="font-bold text-lg">Total: &#8369;{{ $finalPrice }}</span>
 
                     {{-- Step 8: Add Checkout button with Livewire click handler --}}
-                    <button class="px-6 py-2 bg-primary text-primary-fg font-bold rounded-md hover:opacity-90 shadow-md transition-all">
+                    <a href="/checkout" class="px-6 py-2 bg-primary text-primary-fg font-bold rounded-md hover:opacity-90 shadow-md transition-all">
                         Proceed to Checkout
-                    </button>
+                    </a>
                 </div>
             </div>
 

@@ -14,7 +14,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('dashboard');
     Route::get('/store', [StoreProperController::class, 'render'])->name('store-proper');
     Route::get('/products-{product_id}', [ShowcaseController::class, 'render']);
+    Route::view('/seller/form', 'sell-product')->name('sell-form');
+    Route::get('/seller/form/{product}', function (\App\Models\Product $product) {
+        return view('sell-product', ['product' => $product]);
+    })->name('edit-product');
     Route::view('/checkout', 'checkout-view')->name('checkout-view');
+    Route::view('/seller/product-listings', 'seller-product-listings')->middleware('role:seller')->name('seller-product-listings');
+    Route::view('/order-history', 'order-history')->name('order-history');
 });
 
 require __DIR__ . '/settings.php';

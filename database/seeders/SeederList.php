@@ -17,7 +17,14 @@ class SeederList extends Seeder
     public function run(): void
     {
         //
-        $shirtCategory = Category::factory(10)->create();
+        [
+            Category::create(['c_name' => 'Clothing', 'c_description' => 'Clothes and such.']),
+            Category::create(['c_name' => 'Food', 'c_description' => 'Foods and such.']),
+            Category::create(['c_name' => 'Beverage', 'c_description' => 'Drinks and such.']),
+            Category::create(['c_name' => 'Electronics', 'c_description' => 'Computers and such.'])
+        ];
+
+        $shirtCategory = Category::all();
         $bananaProduct = Product::factory(10)->create();
         // $seeleOrders = Order::factory(10)->create();
         $natlanAddress = Address::factory(10)->create();
@@ -25,7 +32,7 @@ class SeederList extends Seeder
         $count = 1;
         $filePath = base_path('images/');
         foreach ($bananaProduct as $product) {
-            $randomCat = $shirtCategory->random(rand(1, 3))->pluck('id');
+            $randomCat = $shirtCategory->random(1)->pluck('id');
             $product->categories()->attach($randomCat);
             $product->addMedia($filePath . $count++ . '.jpg')->preservingOriginal()->toMediaCollection();
         }

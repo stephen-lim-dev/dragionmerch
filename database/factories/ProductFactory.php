@@ -19,7 +19,7 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'uid' => User::inRandomOrder()->value('id') ?? User::factory(),
+            'uid' => 1,
             'p_name' => fake()->company(),
             'p_description' => fake()->sentence(),
             'base_price' => fake()->randomFloat(2, 0, 100),
